@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us – Tomato Food Delivery</title>
+  <meta name="description" content="Get in touch with Tomato. We're here to help with your orders, feedback, and anything else!" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .contact-grid { display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:100px 5% 80px;align-items:start; }
+    .info-card { background:#16213e;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:26px;display:flex;align-items:flex-start;gap:16px;transition:all .3s; }
+    .info-card:hover { border-color:rgba(255,77,0,.3);transform:translateX(6px); }
+    .info-icon { width:50px;height:50px;border-radius:14px;background:rgba(255,77,0,.12);border:1px solid rgba(255,77,0,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#ff4d00; }
+    .form-group { display:flex;flex-direction:column;gap:8px;margin-bottom:20px; }
+    .form-group label { font-size:14px;font-weight:600;color:#e0e0e0; }
+    .form-group input,.form-group textarea,.form-group select { background:#16213e;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 16px;color:white;font-family:'Outfit',sans-serif;font-size:15px;outline:none;transition:all .25s;width:100%; }
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus { border-color:#ff4d00;box-shadow:0 0 0 3px rgba(255,77,0,.12); }
+    .form-group input::placeholder,.form-group textarea::placeholder { color:#a0a0b0; }
+    .form-group textarea { resize:vertical;min-height:130px; }
+    .form-group select { cursor:pointer; }
+    .form-group select option { background:#1a1a2e; }
+    .form-row { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+    .faq-item { border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;margin-bottom:10px;background:#16213e; }
+    .faq-q { padding:18px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px;transition:all .25s; }
+    .faq-q:hover { color:#ff4d00; }
+    .faq-a { padding:0 20px;max-height:0;overflow:hidden;transition:all .35s ease;color:#a0a0b0;font-size:14px;line-height:1.7; }
+    .faq-a.open { max-height:200px;padding:0 20px 18px; }
+    @media(max-width:900px){.contact-grid{grid-template-columns:1fr;padding-top:90px;}.form-row{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body class="font-outfit">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo"><div class="logo-icon">🍅</div><span class="logo-text">Tomato</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="restaurants.html">Restaurants</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-btn">
+      <i data-lucide="shopping-cart" style="width:18px;height:18px;"></i><span>Cart</span>
+      <span class="cart-count" style="display:none;">0</span>
+    </a>
+    <a href="menu.html" class="btn-primary" style="padding:10px 20px;font-size:14px;">Order Now</a>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero" style="padding-bottom:0;">
+  <div class="section-badge"><i data-lucide="message-circle" style="width:13px;height:13px;"></i> Get In Touch</div>
+  <h1 class="section-title">Hum Yahaan <span>Hain Aapke Liye!</span></h1>
+  <p style="color:#a0a0b0;font-size:16px;max-width:500px;margin:0 auto;">Have a question, feedback, or issue? Hamare friendly team se baat karo — we typically reply within 1 hour!</p>
+</div>
+
+<div class="contact-grid">
+
+  <!-- LEFT: Contact Info + FAQ -->
+  <div>
+    <!-- Info cards -->
+    <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:40px;">
+      <div class="info-card">
+        <div class="info-icon"><i data-lucide="phone" style="width:22px;height:22px;"></i></div>
+        <div>
+          <div style="font-weight:700;font-size:16px;margin-bottom:4px;">Call Us</div>
+          <div style="color:#a0a0b0;font-size:14px;">Mon–Sat, 9am–10pm</div>
+          <a href="tel:+918001234567" style="color:#ff4d00;font-size:15px;font-weight:600;text-decoration:none;display:block;margin-top:4px;">+91 800-123-4567</a>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i data-lucide="mail" style="width:22px;height:22px;"></i></div>
+        <div>
+          <div style="font-weight:700;font-size:16px;margin-bottom:4px;">Email Support</div>
+          <div style="color:#a0a0b0;font-size:14px;">Reply within 1–2 hours</div>
+          <a href="mailto:hello@tomato.in" style="color:#ff4d00;font-size:15px;font-weight:600;text-decoration:none;display:block;margin-top:4px;">hello@tomato.in</a>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i data-lucide="map-pin" style="width:22px;height:22px;"></i></div>
+        <div>
+          <div style="font-weight:700;font-size:16px;margin-bottom:4px;">Our Office</div>
+          <div style="color:#a0a0b0;font-size:14px;line-height:1.6;">12th Floor, Tech Park, Koramangala,<br/>Bangalore – 560034, India</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><i data-lucide="clock" style="width:22px;height:22px;"></i></div>
+        <div>
+          <div style="font-weight:700;font-size:16px;margin-bottom:4px;">Working Hours</div>
+          <div style="color:#a0a0b0;font-size:14px;">Monday – Saturday: 9am – 10pm</div>
+          <div style="color:#a0a0b0;font-size:14px;">Sunday: 10am – 8pm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social -->
+    <div style="background:#16213e;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:26px;margin-bottom:32px;">
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:16px;">Follow Us on Social Media</h3>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="#" style="display:flex;align-items:center;gap:8px;background:rgba(225,48,108,.12);border:1px solid rgba(225,48,108,.2);color:#e1306c;padding:10px 16px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:all .25s;" onmouseover="this.style.background='#e1306c';this.style.color='white'" onmouseout="this.style.background='rgba(225,48,108,.12)';this.style.color='#e1306c'">
+          <i data-lucide="instagram" style="width:16px;height:16px;"></i> Instagram
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:8px;background:rgba(29,161,242,.12);border:1px solid rgba(29,161,242,.2);color:#1da1f2;padding:10px 16px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:all .25s;" onmouseover="this.style.background='#1da1f2';this.style.color='white'" onmouseout="this.style.background='rgba(29,161,242,.12)';this.style.color='#1da1f2'">
+          <i data-lucide="twitter" style="width:16px;height:16px;"></i> Twitter
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:8px;background:rgba(24,119,242,.12);border:1px solid rgba(24,119,242,.2);color:#1877f2;padding:10px 16px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:all .25s;" onmouseover="this.style.background='#1877f2';this.style.color='white'" onmouseout="this.style.background='rgba(24,119,242,.12)';this.style.color='#1877f2'">
+          <i data-lucide="facebook" style="width:16px;height:16px;"></i> Facebook
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:8px;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.2);color:#ff0000;padding:10px 16px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:all .25s;" onmouseover="this.style.background='#ff0000';this.style.color='white'" onmouseout="this.style.background='rgba(255,0,0,.12)';this.style.color='#ff0000'">
+          <i data-lucide="youtube" style="width:16px;height:16px;"></i> YouTube
+        </a>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div>
+      <h3 style="font-size:19px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px;">
+        <i data-lucide="help-circle" style="width:20px;height:20px;color:#ff4d00;"></i> Frequently Asked Questions
+      </h3>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Delivery kitne time mein hogi?</span><i data-lucide="chevron-down" style="width:18px;height:18px;flex-shrink:0;"></i></div><div class="faq-a">Hum guarantee karte hain ki aapka order 30 minutes ke andar deliver ho jaye. Agar thodi der ho toh aapko notification milega.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Kya minimum order amount hai?</span><i data-lucide="chevron-down" style="width:18px;height:18px;flex-shrink:0;"></i></div><div class="faq-a">Nahin! Koi minimum order amount nahi hai. Haan, ₹500 se upar ke orders pe delivery free hoti hai, nahi toh sirf ₹49 delivery charge lagta hai.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Refund policy kya hai?</span><i data-lucide="chevron-down" style="width:18px;height:18px;flex-shrink:0;"></i></div><div class="faq-a">Agar order galat ya kharab aaye, hum 24 ghante ke andar poora refund dete hain. Bas humse contact karo.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Coupon codes kahan se milenge?</span><i data-lucide="chevron-down" style="width:18px;height:18px;flex-shrink:0;"></i></div><div class="faq-a">App download karo ya Instagram follow karo — wahan exclusive deals milte rehte hain! Cart mein "TOMATO50" ya "FIRST100" try karo!</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Contact Form -->
+  <div>
+    <div style="background:#16213e;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:36px;position:sticky;top:90px;">
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Message Bhejo 📩</h2>
+      <p style="color:#a0a0b0;font-size:14px;margin-bottom:28px;">Fill the form and we'll get back to you ASAP!</p>
+
+      <form id="contactForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name *</label>
+            <input type="text" id="fname" placeholder="Rahul" required />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Sharma" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" placeholder="rahul@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject *</label>
+          <select id="subject" required>
+            <option value="">Select a topic...</option>
+            <option value="order">Order Related Issue</option>
+            <option value="refund">Refund Request</option>
+            <option value="feedback">Food Feedback</option>
+            <option value="partnership">Restaurant Partnership</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" placeholder="Apni baat yahan likhein..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:16px;">
+          <i data-lucide="send" style="width:17px;height:17px;"></i> Send Message
+        </button>
+      </form>
+
+      <div id="formSuccess" style="display:none;text-align:center;padding:30px 20px;">
+        <div style="font-size:64px;margin-bottom:12px;">✅</div>
+        <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;">Message Mil Gaya!</h3>
+        <p style="color:#a0a0b0;font-size:14px;line-height:1.7;">Hum jald hi aapse contact karenge. Shukriya! 🙏</p>
+        <button onclick="resetForm()" class="btn-outline" style="margin-top:16px;">Send Another</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-icon">🍅</div><span class="logo-text">Tomato</span></a>
+      <p>India's favourite food delivery app. Authentic flavours, fast delivery!</p>
+      <div class="footer-social">
+        <a href="#" class="social-link"><i data-lucide="instagram" style="width:15px;height:15px;"></i></a>
+        <a href="#" class="social-link"><i data-lucide="twitter" style="width:15px;height:15px;"></i></a>
+        <a href="#" class="social-link"><i data-lucide="facebook" style="width:15px;height:15px;"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="cart.html">My Cart</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Categories</h4><ul><li><a href="menu.html?cat=biryani">Biryani</a></li><li><a href="menu.html?cat=curry">Curry</a></li><li><a href="menu.html?cat=snacks">Snacks</a></li><li><a href="menu.html?cat=tandoori">Tandoori</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="#">Track Order</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Tomato. All rights reserved. Made with ❤️ in India 🇮🇳</p><p>🍅 Khao, Jiyo, Repeat!</p></div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+lucide.createIcons();
+
+function toggleFaq(el) {
+  const answer = el.nextElementSibling;
+  const icon = el.querySelector('[data-lucide="chevron-down"]');
+  const isOpen = answer.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  // Toggle clicked
+  if(!isOpen) {
+    answer.classList.add('open');
+    icon.style.transform = 'rotate(180deg)';
+  } else {
+    icon.style.transform = 'rotate(0deg)';
+  }
+  // Reset other icons
+  document.querySelectorAll('.faq-q').forEach(q => {
+    if(q !== el) q.querySelector('[data-lucide="chevron-down"]').style.transform = 'rotate(0deg)';
+  });
+}
+
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+function resetForm() {
+  document.getElementById('contactForm').reset();
+  document.getElementById('contactForm').style.display = 'block';
+  document.getElementById('formSuccess').style.display = 'none';
+}
+</script>
+</body>
+</html>

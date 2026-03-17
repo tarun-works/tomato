@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Cart – Tomato Food Delivery</title>
+  <meta name="description" content="Review your cart and place your order on Tomato." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .cart-layout { display:grid;grid-template-columns:1fr 380px;gap:28px;padding:100px 5% 80px;min-height:100vh; }
+    .cart-item { display:flex;align-items:center;gap:16px;background:#16213e;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px;transition:all .25s; }
+    .cart-item:hover { border-color:rgba(255,77,0,.3); }
+    .item-emoji { width:64px;height:64px;background:linear-gradient(135deg,#0f3460,#1a1a2e);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0; }
+    .qty-btn { width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#1a1a2e;color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;font-size:16px;font-weight:600; }
+    .qty-btn:hover { background:#ff4d00;border-color:#ff4d00; }
+    .qty-num { font-size:16px;font-weight:700;min-width:28px;text-align:center; }
+    .remove-btn { background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#ef4444;padding:7px 13px;border-radius:8px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;transition:all .2s;display:flex;align-items:center;gap:6px; }
+    .remove-btn:hover { background:#ef4444;color:white; }
+    .summary-box { background:#16213e;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px;position:sticky;top:100px;height:fit-content; }
+    .summary-row { display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px; }
+    .summary-row:last-of-type { border-bottom:none; }
+    .coupon-input { display:flex;gap:10px; }
+    .coupon-input input { flex:1;background:#1a1a2e;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;color:white;font-family:'Outfit',sans-serif;font-size:14px;outline:none; }
+    .coupon-input input::placeholder { color:#a0a0b0; }
+    .coupon-input button { background:linear-gradient(135deg,#ff4d00,#ff7043);color:white;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600;font-size:14px; }
+    .empty-cart { display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;text-align:center;gap:16px; }
+    @media(max-width:900px){.cart-layout{grid-template-columns:1fr;padding-top:90px;}.summary-box{position:static;}}
+  </style>
+</head>
+<body class="font-outfit">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo"><div class="logo-icon">🍅</div><span class="logo-text">Tomato</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="restaurants.html">Restaurants</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-btn" style="color:#ff4d00;border-color:rgba(255,77,0,.3);">
+      <i data-lucide="shopping-cart" style="width:18px;height:18px;"></i><span>Cart</span>
+      <span class="cart-count" style="display:none;">0</span>
+    </a>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="cart-layout" id="cartLayout">
+  <!-- Cart Items column -->
+  <div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+      <h1 style="font-size:28px;font-weight:800;">My Cart <span id="cartBadge" style="background:rgba(255,77,0,.15);color:#ff4d00;font-size:16px;padding:4px 12px;border-radius:20px;margin-left:8px;"></span></h1>
+      <button onclick="clearAllCart()" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#ef4444;padding:8px 16px;border-radius:10px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px;transition:all .2s;" onmouseover="this.style.background='#ef4444';this.style.color='white'" onmouseout="this.style.background='rgba(239,68,68,.1)';this.style.color='#ef4444'">
+        <i data-lucide="trash-2" style="width:14px;height:14px;"></i> Clear All
+      </button>
+    </div>
+    <div id="cartItemsContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+  </div>
+  <!-- Order Summary column -->
+  <div>
+    <div class="summary-box">
+      <h2 style="font-size:20px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px;">
+        <i data-lucide="receipt" style="width:20px;height:20px;color:#ff4d00;"></i> Order Summary
+      </h2>
+      <!-- Coupon -->
+      <div style="margin-bottom:20px;">
+        <div style="font-size:13px;color:#a0a0b0;margin-bottom:8px;">Have a coupon?</div>
+        <div class="coupon-input">
+          <input type="text" id="couponInput" placeholder="Enter code (try TOMATO50)" />
+          <button onclick="applyCoupon()">Apply</button>
+        </div>
+        <div id="couponMsg" style="font-size:12px;margin-top:6px;"></div>
+      </div>
+      <div id="summaryBreakdown"></div>
+      <a href="#" onclick="placeOrder(event)" class="btn-primary" style="width:100%;justify-content:center;margin-top:20px;font-size:16px;padding:15px;">
+        <i data-lucide="check-circle" style="width:18px;height:18px;"></i> Place Order
+      </a>
+      <div style="text-align:center;margin-top:14px;">
+        <a href="menu.html" style="color:#a0a0b0;font-size:13px;display:inline-flex;align-items:center;gap:5px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#ff4d00'" onmouseout="this.style.color='#a0a0b0'">
+          <i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Continue Shopping
+        </a>
+      </div>
+      <!-- Safe payment info -->
+      <div style="border-top:1px solid rgba(255,255,255,.06);margin-top:20px;padding-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;color:#a0a0b0;font-size:12px;">
+        <i data-lucide="shield" style="width:14px;height:14px;color:#22c55e;"></i>
+        100% Secure Checkout
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bottom" style="border-top:none;padding-top:30px;">
+    <p>© 2026 Tomato. All rights reserved. Made with ❤️ in India 🇮🇳</p>
+    <p>🍅 Khao, Jiyo, Repeat!</p>
+  </div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+lucide.createIcons();
+
+let discount = 0;
+
+function applyCoupon() {
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  const msg = document.getElementById('couponMsg');
+  if(code === 'TOMATO50') {
+    discount = 50;
+    msg.style.color = '#22c55e';
+    msg.textContent = '🎉 ₹50 discount applied!';
+  } else if(code === 'FIRST100') {
+    discount = 100;
+    msg.style.color = '#22c55e';
+    msg.textContent = '🎉 ₹100 first-order discount applied!';
+  } else {
+    discount = 0;
+    msg.style.color = '#ef4444';
+    msg.textContent = '❌ Invalid coupon code';
+  }
+  renderSummary();
+}
+
+function clearAllCart() {
+  if(getCart().length === 0) return;
+  localStorage.removeItem('tomato_cart');
+  renderCart();
+  updateCartUI();
+}
+
+function renderCart() {
+  const cart = getCart();
+  const count = getCartCount();
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = count > 0 ? `${count} item${count>1?'s':''}` : '';
+
+  const container = document.getElementById('cartItemsContainer');
+
+  if(cart.length === 0) {
+    container.innerHTML = `
+      <div class="empty-cart" style="padding:60px 20px;">
+        <div style="font-size:90px;line-height:1;filter:drop-shadow(0 10px 20px rgba(255,77,0,.2));">🛒</div>
+        <h2 style="font-size:24px;font-weight:700;margin-top:10px;">Cart Khali Hai!</h2>
+        <p style="color:#a0a0b0;font-size:15px;">Kuch toh daalo yaar... 😄</p>
+        <a href="menu.html" class="btn-primary" style="margin-top:8px;">
+          <i data-lucide="utensils" style="width:17px;height:17px;"></i> Explore Menu
+        </a>
+      </div>`;
+    lucide.createIcons();
+    renderSummary();
+    return;
+  }
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="item-emoji">${item.emoji}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:16px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.name}</div>
+        <div style="color:#ff4d00;font-size:18px;font-weight:800;">₹${item.price}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="qty-btn" onclick="updateQty(${item.id},-1);renderCart();">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="updateQty(${item.id},1);renderCart();">+</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;">
+          <span style="font-size:13px;color:#a0a0b0;">= ₹${item.price * item.qty}</span>
+          <button class="remove-btn" onclick="removeFromCart(${item.id});renderCart();">
+            <i data-lucide="trash-2" style="width:13px;height:13px;"></i> Remove
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+  renderSummary();
+}
+
+function renderSummary() {
+  const cart = getCart();
+  const subtotal = getCartTotal();
+  const delivery = cart.length > 0 ? (subtotal >= 500 ? 0 : 49) : 0;
+  const taxes = cart.length > 0 ? Math.round(subtotal * 0.05) : 0;
+  const total = subtotal + delivery + taxes - discount;
+
+  document.getElementById('summaryBreakdown').innerHTML = cart.length === 0 ? `<p style="color:#a0a0b0;font-size:14px;text-align:center;padding:10px 0;">No items in cart</p>` : `
+    <div class="summary-row"><span style="color:#a0a0b0;">Subtotal</span><span>₹${subtotal}</span></div>
+    <div class="summary-row"><span style="color:#a0a0b0;">Delivery</span><span>${delivery === 0 ? '<span style="color:#22c55e;font-weight:600;">FREE</span>' : '₹'+delivery}</span></div>
+    ${delivery > 0 ? `<div style="font-size:11px;color:#a0a0b0;text-align:right;margin-top:-8px;margin-bottom:6px;">Add ₹${500-subtotal} more for free delivery</div>` : ''}
+    <div class="summary-row"><span style="color:#a0a0b0;">Taxes (5%)</span><span>₹${taxes}</span></div>
+    ${discount > 0 ? `<div class="summary-row"><span style="color:#22c55e;">Discount</span><span style="color:#22c55e;">−₹${discount}</span></div>` : ''}
+    <div class="summary-row" style="border-top:1px solid rgba(255,255,255,.1);margin-top:6px;padding-top:14px;font-size:18px;font-weight:700;">
+      <span>Total</span><span style="color:#ff4d00;">₹${Math.max(0,total)}</span>
+    </div>
+  `;
+  lucide.createIcons();
+}
+
+function placeOrder(e) {
+  e.preventDefault();
+  if(getCart().length === 0) { showToast('❗ Cart is empty! Add some items first.'); return; }
+  localStorage.removeItem('tomato_cart');
+  renderCart();
+  updateCartUI();
+  discount = 0;
+  // Show success overlay
+  document.body.insertAdjacentHTML('beforeend', `
+    <div id="successOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);z-index:9999;display:flex;align-items:center;justify-content:center;">
+      <div style="background:#16213e;border:1px solid rgba(255,77,0,.3);border-radius:24px;padding:48px 40px;text-align:center;max-width:400px;animation:scaleIn .4s ease;">
+        <div style="font-size:80px;margin-bottom:16px;">🎉</div>
+        <h2 style="font-size:26px;font-weight:800;margin-bottom:10px;">Order Placed!</h2>
+        <p style="color:#a0a0b0;font-size:15px;margin-bottom:24px;">Your order is being prepared. Estimated delivery: <strong style="color:#ff4d00;">30 minutes</strong></p>
+        <a href="menu.html" class="btn-primary" style="display:inline-flex;">Order More 🍛</a>
+      </div>
+    </div>
+    <style>@keyframes scaleIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}</style>
+  `);
+}
+
+renderCart();
+</script>
+</body>
+</html>

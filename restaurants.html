@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurants Near You – Tomato Food Delivery</title>
+  <meta name="description" content="Explore top-rated Indian restaurants on Tomato. Filter by cuisine, rating, delivery time and more." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* ===== RESTAURANT CARD ===== */
+    .rest-card {
+      background: #16213e;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .3s ease;
+      text-decoration: none;
+      color: white;
+      display: block;
+    }
+    .rest-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255,77,0,.35);
+      box-shadow: 0 20px 50px rgba(0,0,0,.4);
+    }
+    .rest-img-wrap {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+      background: linear-gradient(135deg,#0f3460,#1a1a2e);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .rest-img-wrap img { width:100%;height:100%;object-fit:cover;transition:transform .4s; }
+    .rest-card:hover .rest-img-wrap img { transform:scale(1.07); }
+    .rest-img-wrap .rest-emoji { font-size:80px;line-height:1; }
+    .rest-promo {
+      position:absolute;bottom:10px;left:10px;
+      background:linear-gradient(135deg,#ff4d00,#ff7043);
+      color:white;font-size:11px;font-weight:700;
+      padding:4px 10px;border-radius:6px;letter-spacing:.4px;
+    }
+    .rest-time-badge {
+      position:absolute;top:10px;right:10px;
+      background:rgba(0,0,0,.65);backdrop-filter:blur(8px);
+      color:white;font-size:12px;font-weight:600;
+      padding:4px 10px;border-radius:6px;
+      display:flex;align-items:center;gap:4px;
+    }
+    .rest-body { padding: 18px; }
+    .rest-name { font-size:18px;font-weight:800;margin-bottom:4px; }
+    .rest-cuisine { font-size:13px;color:#a0a0b0;margin-bottom:10px; }
+    .rest-meta {
+      display:flex;align-items:center;gap:14px;
+      padding-top:10px;border-top:1px solid rgba(255,255,255,.06);
+      font-size:13px;font-weight:500;
+    }
+    .rest-rating { display:flex;align-items:center;gap:4px;color:#ffcc02; }
+    .rest-dot { width:4px;height:4px;background:#a0a0b0;border-radius:50%;flex-shrink:0; }
+    /* Filter chips */
+    .chip { background:#16213e;border:1px solid rgba(255,255,255,.08);color:#a0a0b0;padding:8px 16px;border-radius:30px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;transition:all .25s;display:flex;align-items:center;gap:6px;white-space:nowrap; }
+    .chip.active,.chip:hover { background:linear-gradient(135deg,#ff4d00,#ff7043);border-color:#ff4d00;color:white; }
+    /* Sort select */
+    .sort-sel { background:#16213e;border:1px solid rgba(255,255,255,.1);color:#a0a0b0;padding:9px 14px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:13px;outline:none;cursor:pointer; }
+    .sort-sel option { background:#1a1a2e; }
+    /* Search */
+    .rest-search { display:flex;align-items:center;gap:10px;background:#16213e;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 18px;max-width:480px;width:100%; }
+    .rest-search input { background:transparent;border:none;outline:none;color:white;font-family:'Outfit',sans-serif;font-size:15px;flex:1; }
+    .rest-search input::placeholder { color:#a0a0b0; }
+    /* Bestseller tag */
+    .tag-bestseller { position:absolute;top:10px;left:10px;background:#fbbf24;color:#1a1a2e;font-size:10px;font-weight:800;padding:3px 9px;border-radius:5px;letter-spacing:.5px;text-transform:uppercase; }
+    /* Closed overlay */
+    .closed-overlay { position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:white;letter-spacing:.5px; }
+  </style>
+</head>
+<body class="font-outfit">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo"><div class="logo-icon">🍅</div><span class="logo-text">Tomato</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="restaurants.html" class="active">Restaurants</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-btn">
+      <i data-lucide="shopping-cart" style="width:18px;height:18px;"></i><span>Cart</span>
+      <span class="cart-count" style="display:none;">0</span>
+    </a>
+    <a href="menu.html" class="btn-primary" style="padding:10px 20px;font-size:14px;">Order Now</a>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-hero" style="padding-bottom:20px;">
+  <div class="section-badge"><i data-lucide="store" style="width:13px;height:13px;"></i> 200+ Restaurants</div>
+  <h1 class="section-title">Restaurants <span>Aapke Paas</span></h1>
+  <p style="color:#a0a0b0;font-size:16px;max-width:480px;margin:0 auto 30px;">Top-rated restaurants from across India — filter by cuisine, rating, or delivery time</p>
+  <div style="display:flex;justify-content:center;">
+    <div class="rest-search">
+      <i data-lucide="search" style="width:18px;height:18px;color:#a0a0b0;flex-shrink:0;"></i>
+      <input type="text" id="restSearch" placeholder="Search restaurants or cuisines..." />
+    </div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<section style="padding:10px 5% 60px;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:22px;">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;" id="cuisineChips">
+      <button class="chip active" data-filter="all" onclick="setFilter('all',this)">🍽️ All</button>
+      <button class="chip" data-filter="biryani" onclick="setFilter('biryani',this)">🍛 Biryani</button>
+      <button class="chip" data-filter="north-indian" onclick="setFilter('north-indian',this)">🥘 North Indian</button>
+      <button class="chip" data-filter="south-indian" onclick="setFilter('south-indian',this)">🥥 South Indian</button>
+      <button class="chip" data-filter="street" onclick="setFilter('street',this)">🌮 Street Food</button>
+      <button class="chip" data-filter="tandoori" onclick="setFilter('tandoori',this)">🔥 Tandoori</button>
+      <button class="chip" data-filter="desserts" onclick="setFilter('desserts',this)">🍮 Desserts</button>
+      <button class="chip" data-filter="chinese" onclick="setFilter('chinese',this)">🍜 Indo-Chinese</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <label style="font-size:13px;color:#a0a0b0;">Sort:</label>
+      <select class="sort-sel" id="restSort" onchange="renderRestaurants()">
+        <option value="default">Relevance</option>
+        <option value="rating">Top Rated</option>
+        <option value="time">Fastest Delivery</option>
+        <option value="cost-low">Cost: Low to High</option>
+        <option value="cost-high">Cost: High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Toggle chips row 2 -->
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;">
+    <button class="chip" id="vegChip" onclick="toggleVeg()">🌿 Pure Veg</button>
+    <button class="chip" id="offerChip" onclick="toggleOffer()">🏷️ Offers</button>
+    <button class="chip" id="freeChip" onclick="toggleFree()">🆓 Free Delivery</button>
+    <button class="chip" id="newChip" onclick="toggleNew()">🆕 New</button>
+  </div>
+
+  <!-- Result count -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+    <p id="restCount" style="color:#a0a0b0;font-size:14px;"></p>
+  </div>
+
+  <!-- Grid -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;" id="restGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-icon">🍅</div><span class="logo-text">Tomato</span></a>
+      <p>India's favourite food delivery app. Authentic flavours, fast delivery!</p>
+      <div class="footer-social">
+        <a href="#" class="social-link"><i data-lucide="instagram" style="width:15px;height:15px;"></i></a>
+        <a href="#" class="social-link"><i data-lucide="twitter" style="width:15px;height:15px;"></i></a>
+        <a href="#" class="social-link"><i data-lucide="facebook" style="width:15px;height:15px;"></i></a>
+        <a href="#" class="social-link"><i data-lucide="youtube" style="width:15px;height:15px;"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="restaurants.html">Restaurants</a></li><li><a href="menu.html">Menu</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Cuisines</h4><ul><li><a href="#" onclick="setFilter('biryani')">Biryani</a></li><li><a href="#" onclick="setFilter('north-indian')">North Indian</a></li><li><a href="#" onclick="setFilter('south-indian')">South Indian</a></li><li><a href="#" onclick="setFilter('street')">Street Food</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="#">Track Order</a></li><li><a href="#">Partner With Us</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Tomato. All rights reserved. Made with ❤️ in India 🇮🇳</p><p>🍅 Khao, Jiyo, Repeat!</p></div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+lucide.createIcons();
+
+const restaurants = [
+  { id:1, name:"Dum Pukht Biryani House", cuisine:"Biryani • Mughlai • Kebabs", tags:["biryani","tandoori"], city:"Hyderabad", rating:4.8, votes:"10k+", time:28, cost:350, promo:"₹100 off above ₹499", freeDelivery:true, veg:false, isNew:false, hasOffer:true, open:true, emoji:"🍛", bestseller:true },
+  { id:2, name:"Maa Ki Dal", cuisine:"North Indian • Dal • Curry", tags:["north-indian"], city:"Punjab", rating:4.9, votes:"8.2k", time:22, cost:220, promo:"20% off on first order", freeDelivery:true, veg:true, isNew:false, hasOffer:true, open:true, emoji:"🍲", bestseller:true },
+  { id:3, name:"Dosas & Idlis Corner", cuisine:"South Indian • Breakfast • Tiffin", tags:["south-indian"], city:"Chennai", rating:4.7, votes:"6.5k", time:18, cost:180, promo:"", freeDelivery:false, veg:true, isNew:false, hasOffer:false, open:true, emoji:"🥞", bestseller:false },
+  { id:4, name:"Pind Daa Dhaba", cuisine:"North Indian • Tandoori • Roti", tags:["north-indian","tandoori"], city:"Amritsar", rating:4.8, votes:"12k+", time:30, cost:280, promo:"Free Lassi above ₹300", freeDelivery:false, veg:false, isNew:false, hasOffer:true, open:true, emoji:"🔥", bestseller:true },
+  { id:5, name:"Bombay Street Kitchen", cuisine:"Street Food • Chaat • Pav Bhaji", tags:["street"], city:"Mumbai", rating:4.6, votes:"9.1k", time:20, cost:150, promo:"₹50 off on ₹249+", freeDelivery:true, veg:true, isNew:false, hasOffer:true, open:true, emoji:"🌮", bestseller:false },
+  { id:6, name:"Tandoor Tales", cuisine:"Tandoori • Kebabs • BBQ", tags:["tandoori"], city:"Delhi", rating:4.7, votes:"5.4k", time:35, cost:400, promo:"", freeDelivery:false, veg:false, isNew:false, hasOffer:false, open:true, emoji:"🍢", bestseller:false },
+  { id:7, name:"Halwai Ji Sweet Shop", cuisine:"Desserts • Mithai • Indian Sweets", tags:["desserts"], city:"Mathura", rating:4.9, votes:"7.8k", time:25, cost:120, promo:"Buy 2 Get 1 Free", freeDelivery:true, veg:true, isNew:false, hasOffer:true, open:true, emoji:"🍮", bestseller:true },
+  { id:8, name:"Dragon & Desi", cuisine:"Indo-Chinese • Hakka • Manchurian", tags:["chinese"], city:"Kolkata", rating:4.5, votes:"4.2k", time:27, cost:200, promo:"", freeDelivery:false, veg:false, isNew:false, hasOffer:false, open:true, emoji:"🍜", bestseller:false },
+  { id:9, name:"Lucknow Nawab Restaurant", cuisine:"Awadhi • Biryani • Kebabs", tags:["biryani","tandoori"], city:"Lucknow", rating:4.8, votes:"11k+", time:32, cost:380, promo:"10% off weekends", freeDelivery:true, veg:false, isNew:false, hasOffer:true, open:true, emoji:"👑", bestseller:false },
+  { id:10, name:"Rajasthani Haveli", cuisine:"Rajasthani • Dal Baati • Thali", tags:["north-indian"], city:"Jaipur", rating:4.7, votes:"3.9k", time:38, cost:260, promo:"Thali at just ₹199", freeDelivery:false, veg:true, isNew:true, hasOffer:true, open:true, emoji:"🏯", bestseller:false },
+  { id:11, name:"Udipi Paradise", cuisine:"South Indian • Dosas • Sambar", tags:["south-indian"], city:"Bangalore", rating:4.6, votes:"6.0k", time:20, cost:160, promo:"", freeDelivery:true, veg:true, isNew:false, hasOffer:false, open:true, emoji:"🌿", bestseller:false },
+  { id:12, name:"The Biryani Bros", cuisine:"Biryani • Dum • Hyderabadi", tags:["biryani"], city:"Bangalore", rating:4.7, votes:"8.8k", time:29, cost:320, promo:"Free Raita on orders ₹399+", freeDelivery:true, veg:false, isNew:false, hasOffer:true, open:true, emoji:"🤝", bestseller:false },
+  { id:13, name:"Chaat Chowk", cuisine:"Street Food • Chaat • Golgappa", tags:["street"], city:"Delhi", rating:4.4, votes:"5.1k", time:15, cost:100, promo:"", freeDelivery:false, veg:true, isNew:false, hasOffer:false, open:true, emoji:"🫙", bestseller:false },
+  { id:14, name:"Karim's Kebab Corner", cuisine:"Mughlai • Kebabs • Biryani", tags:["biryani","tandoori"], city:"Delhi", rating:4.9, votes:"25k+", time:40, cost:450, promo:"Legacy since 1913", freeDelivery:false, veg:false, isNew:false, hasOffer:false, open:true, emoji:"🥩", bestseller:true },
+  { id:15, name:"Swad Anokha", cuisine:"Home Style • North Indian • Tiffin", tags:["north-indian"], city:"Pune", rating:4.8, votes:"2.3k", time:25, cost:180, promo:"₹79 mini tiffin", freeDelivery:true, veg:true, isNew:true, hasOffer:true, open:true, emoji:"🏠", bestseller:false },
+  { id:16, name:"Noodles aur Naan", cuisine:"Indo-Chinese • North Indian • Fusion", tags:["chinese","north-indian"], city:"Mumbai", rating:4.3, votes:"1.8k", time:30, cost:250, promo:"", freeDelivery:false, veg:false, isNew:true, hasOffer:false, open:false, emoji:"🍝", bestseller:false },
+  { id:17, name:"Gulab Jamun Factory", cuisine:"Desserts • Sweets • Ice Cream", tags:["desserts"], city:"Ahmedabad", rating:4.8, votes:"4.5k", time:22, cost:130, promo:"5 pcs at ₹99", freeDelivery:true, veg:true, isNew:false, hasOffer:true, open:true, emoji:"🟤", bestseller:false },
+  { id:18, name:"Amritsari Kulcha House", cuisine:"North Indian • Kulcha • Chole", tags:["north-indian","street"], city:"Amritsar", rating:4.9, votes:"7.3k", time:24, cost:200, promo:"Combo at ₹149", freeDelivery:true, veg:true, isNew:false, hasOffer:true, open:true, emoji:"🫓", bestseller:true },
+];
+
+let activeFilter = 'all';
+let vegOnly = false, offerOnly = false, freeOnly = false, newOnly = false;
+
+function setFilter(f, el) {
+  activeFilter = f;
+  document.querySelectorAll('#cuisineChips .chip').forEach(c => c.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderRestaurants();
+}
+
+function toggleVeg()   { vegOnly   = !vegOnly;   document.getElementById('vegChip').classList.toggle('active',vegOnly);   renderRestaurants(); }
+function toggleOffer() { offerOnly = !offerOnly; document.getElementById('offerChip').classList.toggle('active',offerOnly); renderRestaurants(); }
+function toggleFree()  { freeOnly  = !freeOnly;  document.getElementById('freeChip').classList.toggle('active',freeOnly);  renderRestaurants(); }
+function toggleNew()   { newOnly   = !newOnly;   document.getElementById('newChip').classList.toggle('active',newOnly);   renderRestaurants(); }
+
+document.getElementById('restSearch').addEventListener('input', renderRestaurants);
+
+function renderRestaurants() {
+  const q = document.getElementById('restSearch').value.toLowerCase();
+  const sort = document.getElementById('restSort').value;
+
+  let list = restaurants.filter(r => {
+    if(activeFilter !== 'all' && !r.tags.includes(activeFilter)) return false;
+    if(vegOnly && !r.veg) return false;
+    if(offerOnly && !r.hasOffer) return false;
+    if(freeOnly && !r.freeDelivery) return false;
+    if(newOnly && !r.isNew) return false;
+    if(q && !r.name.toLowerCase().includes(q) && !r.cuisine.toLowerCase().includes(q) && !r.city.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if(sort === 'rating')    list.sort((a,b) => b.rating - a.rating);
+  else if(sort === 'time') list.sort((a,b) => a.time - b.time);
+  else if(sort === 'cost-low')  list.sort((a,b) => a.cost - b.cost);
+  else if(sort === 'cost-high') list.sort((a,b) => b.cost - a.cost);
+  // Open first
+  list.sort((a,b) => (b.open ? 1 : 0) - (a.open ? 1 : 0));
+
+  document.getElementById('restCount').textContent = `${list.length} restaurant${list.length !== 1 ? 's' : ''} found`;
+
+  const grid = document.getElementById('restGrid');
+  if(list.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px;color:#a0a0b0;">
+      <div style="font-size:64px;margin-bottom:12px;">🍽️</div>
+      <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;">Koi restaurant nahi mila!</h3>
+      <p>Try different filters ya search karo</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(r => `
+    <a class="rest-card" href="menu.html" onclick="sessionStorage.setItem('restName','${r.name}')">
+      <div class="rest-img-wrap">
+        <div class="rest-emoji">${r.emoji}</div>
+        ${r.bestseller ? '<span class="tag-bestseller">⭐ Bestseller</span>' : ''}
+        ${!r.open ? '<div class="closed-overlay">🔴 Opens at 10am</div>' : ''}
+        <div class="rest-time-badge"><i data-lucide="clock" style="width:12px;height:12px;"></i>${r.time} min</div>
+        ${r.promo ? `<div class="rest-promo">🏷️ ${r.promo}</div>` : ''}
+      </div>
+      <div class="rest-body">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+          <div class="rest-name">${r.name}</div>
+          ${r.veg ? '<span style="width:16px;height:16px;border:1.5px solid #22c55e;display:inline-flex;align-items:center;justify-content:center;border-radius:2px;flex-shrink:0;margin-top:3px;"><span style="width:8px;height:8px;background:#22c55e;border-radius:50%;"></span></span>' : ''}
+        </div>
+        <div class="rest-cuisine">${r.cuisine} • ${r.city}</div>
+        <div class="rest-meta">
+          <span class="rest-rating"><i data-lucide="star" style="width:13px;height:13px;fill:#ffcc02;"></i> ${r.rating}</span>
+          <span style="color:#a0a0b0;">(${r.votes})</span>
+          <span class="rest-dot"></span>
+          <span style="color:#a0a0b0;">${r.freeDelivery ? '<span style="color:#22c55e;font-weight:600;">Free delivery</span>' : '₹49 delivery'}</span>
+          <span class="rest-dot"></span>
+          <span style="color:#a0a0b0;">₹${r.cost} for two</span>
+          ${r.isNew ? '<span style="margin-left:auto;background:rgba(99,102,241,.15);color:#818cf8;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px;text-transform:uppercase;">NEW</span>' : ''}
+        </div>
+      </div>
+    </a>
+  `).join('');
+  lucide.createIcons();
+}
+
+renderRestaurants();
+</script>
+</body>
+</html>

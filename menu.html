@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu – Tomato Food Delivery</title>
+  <meta name="description" content="Explore our full menu of authentic Indian dishes. Filter by category and add to cart instantly." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .search-bar { display:flex;align-items:center;gap:12px;background:#16213e;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 20px;max-width:520px;width:100%; }
+    .search-bar input { background:transparent;border:none;outline:none;color:white;font-family:'Outfit',sans-serif;font-size:15px;flex:1; }
+    .search-bar input::placeholder { color:#a0a0b0; }
+    .filter-tabs { display:flex;gap:10px;flex-wrap:wrap; }
+    .filter-tab { background:#16213e;border:1px solid rgba(255,255,255,.08);color:#a0a0b0;padding:9px 18px;border-radius:30px;cursor:pointer;font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;transition:all .25s;display:flex;align-items:center;gap:7px; }
+    .filter-tab.active,.filter-tab:hover { background:linear-gradient(135deg,#ff4d00,#ff7043);border-color:#ff4d00;color:white; }
+    .menu-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px; }
+    .empty-state { text-align:center;padding:60px 20px;color:#a0a0b0; }
+    .sort-select { background:#16213e;border:1px solid rgba(255,255,255,.1);color:#a0a0b0;padding:10px 16px;border-radius:10px;font-family:'Outfit',sans-serif;font-size:14px;outline:none;cursor:pointer; }
+    .sort-select option { background:#1a1a2e; }
+  </style>
+</head>
+<body class="font-outfit">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo"><div class="logo-icon">🍅</div><span class="logo-text">Tomato</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="restaurants.html">Restaurants</a></li>
+    <li><a href="menu.html" class="active">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-btn">
+      <i data-lucide="shopping-cart" style="width:18px;height:18px;"></i><span>Cart</span>
+      <span class="cart-count" style="display:none;">0</span>
+    </a>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="section-badge"><i data-lucide="utensils" style="width:13px;height:13px;"></i> Full Menu</div>
+  <h1 class="section-title">Apna Favourite <span>Choose Karo</span></h1>
+  <p style="color:#a0a0b0;font-size:16px;max-width:480px;margin:0 auto 36px;">200+ authentic Indian dishes from top-rated restaurants near you</p>
+  <!-- Search -->
+  <div style="display:flex;justify-content:center;">
+    <div class="search-bar">
+      <i data-lucide="search" style="width:18px;height:18px;color:#a0a0b0;flex-shrink:0;"></i>
+      <input type="text" id="searchInput" placeholder="Search for Biryani, Butter Chicken..." />
+      <button onclick="document.getElementById('searchInput').value='';filterAndRender()" style="background:none;border:none;cursor:pointer;color:#a0a0b0;">
+        <i data-lucide="x" style="width:16px;height:16px;"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FILTERS + MENU -->
+<section style="padding:10px 5% 80px;">
+
+  <!-- Filter tabs + Sort -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:30px;">
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-tab active" data-cat="all" onclick="setCategory('all')">🍽️ All</button>
+      <button class="filter-tab" data-cat="biryani" onclick="setCategory('biryani')">🍛 Biryani</button>
+      <button class="filter-tab" data-cat="curry" onclick="setCategory('curry')">🥘 Curry</button>
+      <button class="filter-tab" data-cat="snacks" onclick="setCategory('snacks')">🥪 Snacks</button>
+      <button class="filter-tab" data-cat="tandoori" onclick="setCategory('tandoori')">🍢 Tandoori</button>
+      <button class="filter-tab" data-cat="street" onclick="setCategory('street')">🌮 Street Food</button>
+      <button class="filter-tab" data-cat="desserts" onclick="setCategory('desserts')">🍮 Desserts</button>
+      <button class="filter-tab" data-cat="drinks" onclick="setCategory('drinks')">🥛 Drinks</button>
+      <button class="filter-tab" data-cat="breads" onclick="setCategory('breads')">🫓 Breads</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <label style="color:#a0a0b0;font-size:13px;">Sort:</label>
+      <select class="sort-select" id="sortSelect" onchange="filterAndRender()">
+        <option value="default">Default</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Veg toggle -->
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:26px;">
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+      <input type="checkbox" id="vegOnly" onchange="filterAndRender()" style="accent-color:#22c55e;width:17px;height:17px;" />
+      <span style="font-size:14px;font-weight:500;">🌿 Veg Only</span>
+    </label>
+    <span id="resultCount" style="color:#a0a0b0;font-size:13px;margin-left:auto;"></span>
+  </div>
+
+  <!-- Grid -->
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-icon">🍅</div><span class="logo-text">Tomato</span></a>
+      <p>India's favourite food delivery app. Authentic flavours, fast delivery!</p>
+      <div class="footer-social">
+        <a href="#" class="social-link"><i data-lucide="instagram" style="width:15px;height:15px;"></i></a>
+        <a href="#" class="social-link"><i data-lucide="twitter" style="width:15px;height:15px;"></i></a>
+        <a href="#" class="social-link"><i data-lucide="facebook" style="width:15px;height:15px;"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="cart.html">My Cart</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Categories</h4><ul><li><a href="#" onclick="setCategory('biryani')">Biryani</a></li><li><a href="#" onclick="setCategory('curry')">Curry</a></li><li><a href="#" onclick="setCategory('snacks')">Snacks</a></li><li><a href="#" onclick="setCategory('tandoori')">Tandoori</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="#">Track Order</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Tomato. All rights reserved. Made with ❤️ in India 🇮🇳</p><p>🍅 Khao, Jiyo, Repeat!</p></div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+lucide.createIcons();
+
+const allDishes = [
+  // Biryani
+  {id:1,name:"Hyderabadi Dum Biryani",desc:"Slow-cooked mutton biryani with aromatic spices",price:349,rating:4.9,reviews:"2.1k",emoji:"🍛",cat:"biryani",badge:"Bestseller",veg:false},
+  {id:2,name:"Lucknowi Awadhi Biryani",desc:"Delicate dum-cooked rice with succulent chicken pieces",price:299,rating:4.7,reviews:"1.4k",emoji:"🍛",cat:"biryani",badge:"",veg:false},
+  {id:3,name:"Veg Dum Biryani",desc:"Fragrant rice layered with mixed vegetables and saffron",price:229,rating:4.6,reviews:"900",emoji:"🍛",cat:"biryani",badge:"",veg:true},
+  {id:4,name:"Kolkata Chicken Biryani",desc:"With potato and egg — the original Kolkata style!",price:279,rating:4.8,reviews:"1.6k",emoji:"🍛",cat:"biryani",badge:"Must Try",veg:false},
+  // Curry
+  {id:5,name:"Butter Chicken",desc:"Creamy tomato curry with juicy tandoori chicken",price:299,rating:4.8,reviews:"1.8k",emoji:"🥘",cat:"curry",badge:"Popular",veg:false},
+  {id:6,name:"Dal Makhani",desc:"Black lentils slow-cooked overnight in butter and cream",price:189,rating:4.6,reviews:"1.0k",emoji:"🍲",cat:"curry",badge:"",veg:true},
+  {id:7,name:"Shahi Paneer",desc:"Paneer in rich cashew-based royal gravy",price:249,rating:4.7,reviews:"1.2k",emoji:"🥘",cat:"curry",badge:"",veg:true},
+  {id:8,name:"Mutton Rogan Josh",desc:"Slow-cooked Kashmiri mutton in bold aromatic spices",price:379,rating:4.9,reviews:"0.8k",emoji:"🥘",cat:"curry",badge:"Special",veg:false},
+  {id:9,name:"Palak Paneer",desc:"Creamy spinach curry with soft paneer cubes",price:209,rating:4.5,reviews:"0.9k",emoji:"🍃",cat:"curry",badge:"",veg:true},
+  {id:10,name:"Chicken Kadai",desc:"Wok-tossed chicken with bell peppers and tomatoes",price:269,rating:4.6,reviews:"1.1k",emoji:"🍗",cat:"curry",badge:"",veg:false},
+  // Snacks
+  {id:11,name:"Chole Bhature",desc:"Fluffy puri with spicy chickpea curry — Punjab ka swad!",price:149,rating:4.7,reviews:"1.2k",emoji:"🧆",cat:"snacks",badge:"",veg:true},
+  {id:12,name:"Pav Bhaji",desc:"Spicy mashed veg curry with buttered pav buns",price:129,rating:4.5,reviews:"0.8k",emoji:"🌮",cat:"snacks",badge:"",veg:true},
+  {id:13,name:"Aloo Tikki Chaat",desc:"Crispy potato patties with chutneys and yogurt",price:89,rating:4.4,reviews:"0.7k",emoji:"🥔",cat:"snacks",badge:"",veg:true},
+  {id:14,name:"Vada Pav",desc:"Mumbai ka iconic street burger — spiced potato in a bun",price:69,rating:4.5,reviews:"1.0k",emoji:"🍔",cat:"snacks",badge:"Mumbai Special",veg:true},
+  {id:15,name:"Samosa (2 pcs)",desc:"Crispy pastry filled with spiced potatoes and peas",price:59,rating:4.6,reviews:"1.3k",emoji:"🥟",cat:"snacks",badge:"",veg:true},
+  // Tandoori
+  {id:16,name:"Paneer Tikka",desc:"Marinated cottage cheese grilled in tandoor",price:229,rating:4.8,reviews:"1.5k",emoji:"🍢",cat:"tandoori",badge:"Must Try",veg:true},
+  {id:17,name:"Chicken Seekh Kebab",desc:"Minced chicken with herbs grilled over charcoal",price:279,rating:4.7,reviews:"1.1k",emoji:"🍗",cat:"tandoori",badge:"",veg:false},
+  {id:18,name:"Tandoori Chicken (Half)",desc:"Classic whole leg marinated in yogurt and spices",price:319,rating:4.8,reviews:"1.4k",emoji:"🍖",cat:"tandoori",badge:"Classic",veg:false},
+  {id:19,name:"Malai Tikka",desc:"Creamy white tikka with soft succulent chicken",price:299,rating:4.9,reviews:"0.6k",emoji:"🍢",cat:"tandoori",badge:"",veg:false},
+  // Street Food
+  {id:20,name:"Pani Puri (6 pcs)",desc:"Crispy hollow puris filled with tangy pani and filling",price:79,rating:4.5,reviews:"0.9k",emoji:"🫙",cat:"street",badge:"",veg:true},
+  {id:21,name:"Dahi Puri",desc:"Crispy puri filled with yogurt, chutneys and sev",price:99,rating:4.4,reviews:"0.6k",emoji:"🥣",cat:"street",badge:"",veg:true},
+  {id:22,name:"Bhel Puri",desc:"Puffed rice tossed with chutneys, onions and sev",price:89,rating:4.3,reviews:"0.7k",emoji:"🌾",cat:"street",badge:"",veg:true},
+  {id:23,name:"Kachori Sabzi",desc:"Flaky kachoris served with spicy potato-based curry",price:109,rating:4.6,reviews:"0.5k",emoji:"🥮",cat:"street",badge:"",veg:true},
+  // Desserts
+  {id:24,name:"Gulab Jamun (4 pcs)",desc:"Soft khoya dumplings in rose sugar syrup",price:89,rating:4.9,reviews:"2.3k",emoji:"🍮",cat:"desserts",badge:"Sweet",veg:true},
+  {id:25,name:"Rasmalai",desc:"Soft chenna dumplings in rich saffron milk",price:119,rating:4.8,reviews:"1.2k",emoji:"🍶",cat:"desserts",badge:"",veg:true},
+  {id:26,name:"Gajar Ka Halwa",desc:"Classic carrot halwa slow-cooked with ghee and khoya",price:99,rating:4.7,reviews:"0.9k",emoji:"🥕",cat:"desserts",badge:"Seasonal",veg:true},
+  {id:27,name:"Kulfi (Malai)",desc:"Traditional Indian ice cream with pistachios",price:79,rating:4.8,reviews:"1.4k",emoji:"🍦",cat:"desserts",badge:"",veg:true},
+  // Drinks
+  {id:28,name:"Sweet Lassi",desc:"Thick creamy yogurt drink with a touch of rose",price:89,rating:4.8,reviews:"1.1k",emoji:"🥛",cat:"drinks",badge:"",veg:true},
+  {id:29,name:"Mango Lassi",desc:"Refreshing blend of yogurt and Alphonso mango",price:109,rating:4.9,reviews:"1.6k",emoji:"🥭",cat:"drinks",badge:"Popular",veg:true},
+  {id:30,name:"Masala Chai",desc:"Ginger-cardamom tea, freshly brewed with full-fat milk",price:49,rating:4.7,reviews:"2.0k",emoji:"☕",cat:"drinks",badge:"",veg:true},
+  {id:31,name:"Jaljeera",desc:"Cooling cumin-based tangy drink — summer favourite",price:69,rating:4.5,reviews:"0.5k",emoji:"🍵",cat:"drinks",badge:"",veg:true},
+  // Breads
+  {id:32,name:"Butter Naan",desc:"Soft leavened bread baked in tandoor, brushed with butter",price:49,rating:4.7,reviews:"1.8k",emoji:"🫓",cat:"breads",badge:"",veg:true},
+  {id:33,name:"Garlic Naan",desc:"Naan topped with garlic and fresh coriander",price:59,rating:4.8,reviews:"1.5k",emoji:"🧄",cat:"breads",badge:"Bestseller",veg:true},
+  {id:34,name:"Laccha Paratha",desc:"Flaky layered whole-wheat bread — perfect with any curry",price:55,rating:4.6,reviews:"0.8k",emoji:"🥙",cat:"breads",badge:"",veg:true},
+];
+
+let currentCat = 'all';
+
+// Check URL params for category
+const params = new URLSearchParams(window.location.search);
+if(params.get('cat')) currentCat = params.get('cat');
+
+function setCategory(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.filter-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.cat === cat);
+  });
+  filterAndRender();
+  window.scrollTo({top:300,behavior:'smooth'});
+}
+
+function filterAndRender() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const vegOnly = document.getElementById('vegOnly').checked;
+  const sort = document.getElementById('sortSelect').value;
+
+  let list = allDishes.filter(d => {
+    const catMatch = currentCat === 'all' || d.cat === currentCat;
+    const vegMatch = !vegOnly || d.veg;
+    const searchMatch = !q || d.name.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q) || d.cat.includes(q);
+    return catMatch && vegMatch && searchMatch;
+  });
+
+  if(sort === 'price-low') list.sort((a,b) => a.price - b.price);
+  else if(sort === 'price-high') list.sort((a,b) => b.price - a.price);
+  else if(sort === 'rating') list.sort((a,b) => b.rating - a.rating);
+
+  document.getElementById('resultCount').textContent = `${list.length} items found`;
+
+  const vegIcon = v => v
+    ? `<span style="width:16px;height:16px;border:1.5px solid #22c55e;display:inline-flex;align-items:center;justify-content:center;border-radius:2px;flex-shrink:0;"><span style="width:8px;height:8px;background:#22c55e;border-radius:50%;display:block;"></span></span>`
+    : `<span style="width:16px;height:16px;border:1.5px solid #ef4444;display:inline-flex;align-items:center;justify-content:center;border-radius:2px;flex-shrink:0;"><span style="width:8px;height:8px;background:#ef4444;border-radius:50%;display:block;"></span></span>`;
+
+  const grid = document.getElementById('menuGrid');
+  if(list.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div style="font-size:60px;margin-bottom:16px;">😔</div><h3 style="font-size:20px;font-weight:700;margin-bottom:8px;">Kuch nahi mila!</h3><p>Try a different search or category</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(d => `
+    <div class="food-card">
+      ${d.badge?`<span class="badge">${d.badge}</span>`:''}
+      <div style="width:100%;height:190px;background:linear-gradient(135deg,#16213e,#0f3460);display:flex;align-items:center;justify-content:center;font-size:76px;overflow:hidden;">${d.emoji}</div>
+      <div class="food-card-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div class="rating"><i data-lucide="star" style="width:13px;height:13px;fill:#ffcc02;color:#ffcc02;"></i> ${d.rating} <span>(${d.reviews})</span></div>
+          ${vegIcon(d.veg)}
+        </div>
+        <div class="food-card-name">${d.name}</div>
+        <div class="food-card-desc">${d.desc}</div>
+        <div class="food-card-footer">
+          <div class="food-price">₹${d.price}</div>
+          <button class="add-to-cart-btn" onclick="addToCart({id:${d.id},name:'${d.name.replace(/'/g,"\\'")}',price:${d.price},emoji:'${d.emoji}'})">
+            <i data-lucide="plus" style="width:14px;height:14px;"></i> Add
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+// Search input listener
+document.getElementById('searchInput').addEventListener('input', filterAndRender);
+
+// Init
+setCategory(currentCat);
+</script>
+</body>
+</html>
