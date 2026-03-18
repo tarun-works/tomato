@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us – Tomato Food Delivery</title>
-  <meta name="description" content="Learn about Tomato — India's favourite food delivery app. Our story, mission, team, and values." />
+  <meta name="description"
+    content="Learn about Tomato — India's favourite food delivery app. Our story, mission, team, and values." />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
@@ -20,356 +23,589 @@
       gap: 60px;
       flex-wrap: wrap;
     }
+
     .about-hero::before {
       content: '';
       position: absolute;
-      top: -60px; left: 50%;
+      top: -60px;
+      left: 50%;
       transform: translateX(-50%);
-      width: 900px; height: 700px;
-      background: radial-gradient(ellipse, rgba(255,77,0,.13) 0%, transparent 70%);
+      width: 900px;
+      height: 700px;
+      background: radial-gradient(ellipse, rgba(255, 77, 0, .13) 0%, transparent 70%);
       pointer-events: none;
     }
+
     /* ===== STATS STRIP ===== */
     .stats-strip {
-      background: linear-gradient(135deg, rgba(255,77,0,.1), rgba(255,165,0,.06));
-      border-top: 1px solid rgba(255,77,0,.15);
-      border-bottom: 1px solid rgba(255,77,0,.15);
+      background: linear-gradient(135deg, rgba(255, 77, 0, .1), rgba(255, 165, 0, .06));
+      border-top: 1px solid rgba(255, 77, 0, .15);
+      border-bottom: 1px solid rgba(255, 77, 0, .15);
       padding: 40px 5%;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 20px;
       text-align: center;
     }
-    .stat-big { font-size: 42px; font-weight: 900; background: linear-gradient(135deg,#ff4d00,#ffa500); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+
+    .stat-big {
+      font-size: 42px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ff4d00, #ffa500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
     /* ===== MISSION ===== */
-    .mission-grid { display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:80px 5%; }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      padding: 80px 5%;
+    }
+
     .value-card {
       background: #16213e;
-      border: 1px solid rgba(255,255,255,.08);
+      border: 1px solid rgba(255, 255, 255, .08);
       border-radius: 20px;
       padding: 28px;
       transition: all .3s;
     }
-    .value-card:hover { transform:translateY(-5px);border-color:rgba(255,77,0,.3);box-shadow:0 16px 40px rgba(255,77,0,.12); }
-    .value-icon { width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:26px; }
+
+    .value-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 77, 0, .3);
+      box-shadow: 0 16px 40px rgba(255, 77, 0, .12);
+    }
+
+    .value-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 26px;
+    }
+
     /* ===== TEAM ===== */
     .team-card {
       background: #16213e;
-      border: 1px solid rgba(255,255,255,.08);
+      border: 1px solid rgba(255, 255, 255, .08);
       border-radius: 20px;
       padding: 30px 24px;
       text-align: center;
       transition: all .3s;
     }
-    .team-card:hover { transform:translateY(-6px);border-color:rgba(255,77,0,.3);box-shadow:0 20px 50px rgba(0,0,0,.3); }
-    .team-avatar { width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;margin:0 auto 16px; }
+
+    .team-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 77, 0, .3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+    }
+
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+      margin: 0 auto 16px;
+    }
+
     /* ===== TIMELINE ===== */
-    .timeline { position:relative;padding:0 20px; }
-    .timeline::before { content:'';position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:2px;background:linear-gradient(180deg,#ff4d00,rgba(255,77,0,.1));border-radius:2px; }
-    .tl-item { display:flex;gap:30px;align-items:flex-start;margin-bottom:40px;position:relative; }
-    .tl-item:nth-child(even) { flex-direction:row-reverse; }
-    .tl-dot { width:14px;height:14px;background:#ff4d00;border-radius:50%;border:3px solid #1a1a2e;box-shadow:0 0 0 3px rgba(255,77,0,.3);position:absolute;left:50%;transform:translateX(-50%);top:4px;flex-shrink:0; }
-    .tl-content { flex:1;background:#16213e;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;max-width:calc(50% - 40px); }
-    .tl-year { font-size:13px;font-weight:700;color:#ff4d00;margin-bottom:6px; }
+    .timeline {
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #ff4d00, rgba(255, 77, 0, .1));
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .tl-item:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .tl-dot {
+      width: 14px;
+      height: 14px;
+      background: #ff4d00;
+      border-radius: 50%;
+      border: 3px solid #1a1a2e;
+      box-shadow: 0 0 0 3px rgba(255, 77, 0, .3);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 4px;
+      flex-shrink: 0;
+    }
+
+    .tl-content {
+      flex: 1;
+      background: #16213e;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: calc(50% - 40px);
+    }
+
+    .tl-year {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ff4d00;
+      margin-bottom: 6px;
+    }
+
     /* ===== CTA ===== */
-    .cta-box { background:linear-gradient(135deg,rgba(255,77,0,.1),rgba(255,165,0,.06));border:1px solid rgba(255,77,0,.2);border-radius:28px;padding:70px 5%;text-align:center;margin:0 5% 80px; }
-    @media(max-width:768px){
-      .mission-grid{grid-template-columns:1fr;}
-      .timeline::before{left:20px;}
-      .tl-item,.tl-item:nth-child(even){flex-direction:column;padding-left:50px;}
-      .tl-dot{left:20px;}
-      .tl-content{max-width:100%;}
+    .cta-box {
+      background: linear-gradient(135deg, rgba(255, 77, 0, .1), rgba(255, 165, 0, .06));
+      border: 1px solid rgba(255, 77, 0, .2);
+      border-radius: 28px;
+      padding: 70px 5%;
+      text-align: center;
+      margin: 0 5% 80px;
+    }
+
+    @media(max-width:768px) {
+      .mission-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline::before {
+        left: 20px;
+      }
+
+      .tl-item,
+      .tl-item:nth-child(even) {
+        flex-direction: column;
+        padding-left: 50px;
+      }
+
+      .tl-dot {
+        left: 20px;
+      }
+
+      .tl-content {
+        max-width: 100%;
+      }
     }
   </style>
 </head>
+
 <body class="font-outfit">
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <a href="index.html" class="logo"><div class="logo-icon">🍅</div><span class="logo-text">Tomato</span></a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="restaurants.html">Restaurants</a></li>
-    <li><a href="menu.html">Menu</a></li>
-    <li><a href="about.html" class="active">About</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="cart.html" class="cart-btn">
-      <i data-lucide="shopping-cart" style="width:18px;height:18px;"></i><span>Cart</span>
-      <span class="cart-count" style="display:none;">0</span>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🍅</div><span class="logo-text">Tomato</span>
     </a>
-    <a href="menu.html" class="btn-primary" style="padding:10px 20px;font-size:14px;">Order Now</a>
-  </div>
-  <div class="hamburger"><span></span><span></span><span></span></div>
-</nav>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="restaurants.html">Restaurants</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-btn">
+        <i data-lucide="shopping-cart" style="width:18px;height:18px;"></i><span>Cart</span>
+        <span class="cart-count" style="display:none;">0</span>
+      </a>
+      <a href="menu.html" class="btn-primary" style="padding:10px 20px;font-size:14px;">Order Now</a>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
 
-<!-- HERO -->
-<div class="about-hero">
-  <div style="position:relative;z-index:2;flex:1;min-width:280px;">
-    <div class="section-badge"><i data-lucide="info" style="width:13px;height:13px;"></i> Our Story</div>
-    <h1 class="section-title">
-      Hum Hain <span>Tomato</span> —<br/>
-      Dil Se Banaya, Dil Ke Liye
-    </h1>
-    <p style="color:#a0a0b0;font-size:16px;line-height:1.8;max-width:500px;margin-top:14px;">
-      2020 mein ek simple sapne ke saath shuru hua Tomato — ki har Indian ghar tak authentic, 
-      ghar jaisa khana pahunche. Aaj hum 50,000+ khush customers ke saath India ke top food 
-      delivery platforms mein se ek hain. 🇮🇳
-    </p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;">
-      <a href="menu.html" class="btn-primary"><i data-lucide="utensils" style="width:17px;height:17px;"></i> Try Our Menu</a>
-      <a href="contact.html" class="btn-outline"><i data-lucide="mail" style="width:17px;height:17px;"></i> Get in Touch</a>
+  <!-- HERO -->
+  <div class="about-hero">
+    <div style="position:relative;z-index:2;flex:1;min-width:280px;">
+      <div class="section-badge"><i data-lucide="info" style="width:13px;height:13px;"></i> Our Story</div>
+      <h1 class="section-title">
+        Hum Hain <span>Tomato</span> —<br />
+        Dil Se Banaya, Dil Ke Liye
+      </h1>
+      <p style="color:#a0a0b0;font-size:16px;line-height:1.8;max-width:500px;margin-top:14px;">
+        2020 mein ek simple sapne ke saath shuru hua Tomato — ki har Indian ghar tak authentic,
+        ghar jaisa khana pahunche. Aaj hum 50,000+ khush customers ke saath India ke top food
+        delivery platforms mein se ek hain. 🇮🇳
+      </p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;">
+        <a href="menu.html" class="btn-primary"><i data-lucide="utensils" style="width:17px;height:17px;"></i> Try Our
+          Menu</a>
+        <a href="contact.html" class="btn-outline"><i data-lucide="mail" style="width:17px;height:17px;"></i> Get in
+          Touch</a>
+      </div>
     </div>
-  </div>
-  <div style="flex:1;min-width:260px;max-width:440px;position:relative;z-index:2;">
-    <div style="background:linear-gradient(135deg,#16213e,#0f3460);border:1px solid rgba(255,77,0,.2);border-radius:28px;padding:40px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4);">
-      <div style="font-size:100px;line-height:1;margin-bottom:16px;filter:drop-shadow(0 10px 30px rgba(255,77,0,.4));">🍅</div>
-      <div style="font-size:28px;font-weight:900;background:linear-gradient(135deg,#ff4d00,#ffa500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;">Since 2020</div>
-      <div style="color:#a0a0b0;font-size:14px;">Serving authentic Indian food with love</div>
-      <div style="display:flex;justify-content:center;gap:20px;margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);">
-        <div style="text-align:center;"><div style="font-size:22px;font-weight:800;color:#ff4d00;">4.9★</div><div style="font-size:12px;color:#a0a0b0;">Rating</div></div>
-        <div style="text-align:center;"><div style="font-size:22px;font-weight:800;color:#ff4d00;">30m</div><div style="font-size:12px;color:#a0a0b0;">Delivery</div></div>
-        <div style="text-align:center;"><div style="font-size:22px;font-weight:800;color:#ff4d00;">200+</div><div style="font-size:12px;color:#a0a0b0;">Dishes</div></div>
+    <div style="flex:1;min-width:260px;max-width:440px;position:relative;z-index:2;">
+      <div
+        style="background:linear-gradient(135deg,#16213e,#0f3460);border:1px solid rgba(255,77,0,.2);border-radius:28px;padding:40px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4);">
+        <div
+          style="font-size:100px;line-height:1;margin-bottom:16px;filter:drop-shadow(0 10px 30px rgba(255,77,0,.4));">🍅
+        </div>
+        <div
+          style="font-size:28px;font-weight:900;background:linear-gradient(135deg,#ff4d00,#ffa500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;">
+          Since 2020</div>
+        <div style="color:#a0a0b0;font-size:14px;">Serving authentic Indian food with love</div>
+        <div
+          style="display:flex;justify-content:center;gap:20px;margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);">
+          <div style="text-align:center;">
+            <div style="font-size:22px;font-weight:800;color:#ff4d00;">4.9★</div>
+            <div style="font-size:12px;color:#a0a0b0;">Rating</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:22px;font-weight:800;color:#ff4d00;">30m</div>
+            <div style="font-size:12px;color:#a0a0b0;">Delivery</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:22px;font-weight:800;color:#ff4d00;">200+</div>
+            <div style="font-size:12px;color:#a0a0b0;">Dishes</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- STATS STRIP -->
-<div class="stats-strip">
-  <div>
-    <div class="stat-big" id="ctr1">0</div>
-    <div style="color:#a0a0b0;font-size:14px;margin-top:4px;">Happy Customers</div>
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div>
+      <div class="stat-big" id="ctr1">0</div>
+      <div style="color:#a0a0b0;font-size:14px;margin-top:4px;">Happy Customers</div>
+    </div>
+    <div>
+      <div class="stat-big" id="ctr2">0</div>
+      <div style="color:#a0a0b0;font-size:14px;margin-top:4px;">Restaurant Partners</div>
+    </div>
+    <div>
+      <div class="stat-big" id="ctr3">0</div>
+      <div style="color:#a0a0b0;font-size:14px;margin-top:4px;">Indian Dishes</div>
+    </div>
+    <div>
+      <div class="stat-big" id="ctr4">0</div>
+      <div style="color:#a0a0b0;font-size:14px;margin-top:4px;">Cities We Deliver</div>
+    </div>
+    <div>
+      <div class="stat-big" id="ctr5">0</div>
+      <div style="color:#a0a0b0;font-size:14px;margin-top:4px;">Orders Delivered</div>
+    </div>
   </div>
-  <div>
-    <div class="stat-big" id="ctr2">0</div>
-    <div style="color:#a0a0b0;font-size:14px;margin-top:4px;">Restaurant Partners</div>
-  </div>
-  <div>
-    <div class="stat-big" id="ctr3">0</div>
-    <div style="color:#a0a0b0;font-size:14px;margin-top:4px;">Indian Dishes</div>
-  </div>
-  <div>
-    <div class="stat-big" id="ctr4">0</div>
-    <div style="color:#a0a0b0;font-size:14px;margin-top:4px;">Cities We Deliver</div>
-  </div>
-  <div>
-    <div class="stat-big" id="ctr5">0</div>
-    <div style="color:#a0a0b0;font-size:14px;margin-top:4px;">Orders Delivered</div>
-  </div>
-</div>
 
-<!-- MISSION + VISION -->
-<div class="mission-grid">
-  <div>
-    <div class="section-badge"><i data-lucide="target" style="width:13px;height:13px;"></i> Mission & Vision</div>
-    <h2 class="section-title">Hamara Maqsad — <span>Ek Billion Smiles</span></h2>
-    <p style="color:#a0a0b0;font-size:15px;line-height:1.8;margin-bottom:24px;">
-      Hum sirf khana deliver nahi karte — hum emotions deliver karte hain. Maa ke haath ka khana, 
-      dosti ka pyaar, celebrations ka swaad — Tomato har cheez ko aapke ghar tak laata hai.
-    </p>
-    <p style="color:#a0a0b0;font-size:15px;line-height:1.8;">
-      Hamara vision hai ki 2030 tak India ke har ghar mein Tomato ka ek order zaroor pahunche — 
-      fresh, fast, aur full of flavour! 🚀
-    </p>
-    <div style="margin-top:28px;display:flex;flex-direction:column;gap:14px;">
-      <div style="display:flex;align-items:center;gap:12px;"><div style="width:36px;height:36px;background:rgba(255,77,0,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#ff4d00;flex-shrink:0;"><i data-lucide="check" style="width:18px;height:18px;"></i></div><span style="font-size:15px;">FSSAI certified restaurant partners only</span></div>
-      <div style="display:flex;align-items:center;gap:12px;"><div style="width:36px;height:36px;background:rgba(255,77,0,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#ff4d00;flex-shrink:0;"><i data-lucide="check" style="width:18px;height:18px;"></i></div><span style="font-size:15px;">Real-time order tracking har baar</span></div>
-      <div style="display:flex;align-items:center;gap:12px;"><div style="width:36px;height:36px;background:rgba(255,77,0,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#ff4d00;flex-shrink:0;"><i data-lucide="check" style="width:18px;height:18px;"></i></div><span style="font-size:15px;">30-minute delivery guarantee</span></div>
-      <div style="display:flex;align-items:center;gap:12px;"><div style="width:36px;height:36px;background:rgba(255,77,0,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#ff4d00;flex-shrink:0;"><i data-lucide="check" style="width:18px;height:18px;"></i></div><span style="font-size:15px;">Eco-friendly packaging commitment</span></div>
+  <!-- MISSION + VISION -->
+  <div class="mission-grid">
+    <div>
+      <div class="section-badge"><i data-lucide="target" style="width:13px;height:13px;"></i> Mission & Vision</div>
+      <h2 class="section-title">Hamara Maqsad — <span>Ek Billion Smiles</span></h2>
+      <p style="color:#a0a0b0;font-size:15px;line-height:1.8;margin-bottom:24px;">
+        Hum sirf khana deliver nahi karte — hum emotions deliver karte hain. Maa ke haath ka khana,
+        dosti ka pyaar, celebrations ka swaad — Tomato har cheez ko aapke ghar tak laata hai.
+      </p>
+      <p style="color:#a0a0b0;font-size:15px;line-height:1.8;">
+        Hamara vision hai ki 2030 tak India ke har ghar mein Tomato ka ek order zaroor pahunche —
+        fresh, fast, aur full of flavour! 🚀
+      </p>
+      <div style="margin-top:28px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div
+            style="width:36px;height:36px;background:rgba(255,77,0,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#ff4d00;flex-shrink:0;">
+            <i data-lucide="check" style="width:18px;height:18px;"></i>
+          </div><span style="font-size:15px;">FSSAI
+            certified restaurant partners only</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div
+            style="width:36px;height:36px;background:rgba(255,77,0,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#ff4d00;flex-shrink:0;">
+            <i data-lucide="check" style="width:18px;height:18px;"></i>
+          </div><span style="font-size:15px;">Real-time
+            order tracking har baar</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div
+            style="width:36px;height:36px;background:rgba(255,77,0,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#ff4d00;flex-shrink:0;">
+            <i data-lucide="check" style="width:18px;height:18px;"></i>
+          </div><span style="font-size:15px;">30-minute
+            delivery guarantee</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div
+            style="width:36px;height:36px;background:rgba(255,77,0,.12);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#ff4d00;flex-shrink:0;">
+            <i data-lucide="check" style="width:18px;height:18px;"></i>
+          </div><span style="font-size:15px;">Eco-friendly
+            packaging commitment</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="value-card">
+        <div class="value-icon" style="background:rgba(255,77,0,.12);">❤️</div>
+        <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">Passion</h3>
+        <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Food ke liye dil se kaam karte hain hum. Har dish mein
+          ek kahani hai.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" style="background:rgba(34,197,94,.1);">🌿</div>
+        <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">Purity</h3>
+        <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Fresh ingredients, no shortcuts. Quality se kabhi
+          compromise nahi.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" style="background:rgba(245,158,11,.1);">⚡</div>
+        <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">Speed</h3>
+        <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">30 minutes mein delivery — because hunger can't wait!
+        </p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" style="background:rgba(99,102,241,.1);">🤝</div>
+        <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">Trust</h3>
+        <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">50,000+ customers ka bharosa hai humpe. Ye zimmedari
+          hai hamari.</p>
+      </div>
     </div>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-    <div class="value-card">
-      <div class="value-icon" style="background:rgba(255,77,0,.12);">❤️</div>
-      <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">Passion</h3>
-      <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Food ke liye dil se kaam karte hain hum. Har dish mein ek kahani hai.</p>
-    </div>
-    <div class="value-card">
-      <div class="value-icon" style="background:rgba(34,197,94,.1);">🌿</div>
-      <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">Purity</h3>
-      <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Fresh ingredients, no shortcuts. Quality se kabhi compromise nahi.</p>
-    </div>
-    <div class="value-card">
-      <div class="value-icon" style="background:rgba(245,158,11,.1);">⚡</div>
-      <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">Speed</h3>
-      <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">30 minutes mein delivery — because hunger can't wait!</p>
-    </div>
-    <div class="value-card">
-      <div class="value-icon" style="background:rgba(99,102,241,.1);">🤝</div>
-      <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">Trust</h3>
-      <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">50,000+ customers ka bharosa hai humpe. Ye zimmedari hai hamari.</p>
-    </div>
-  </div>
-</div>
 
-<!-- OUR JOURNEY (TIMELINE) -->
-<section style="padding:20px 5% 80px;background:linear-gradient(180deg,transparent,rgba(15,52,96,.15),transparent);">
-  <div style="text-align:center;margin-bottom:50px;">
-    <div class="section-badge"><i data-lucide="clock" style="width:13px;height:13px;"></i> Our Journey</div>
-    <h2 class="section-title">Tomato Ki <span>Kahani</span></h2>
-    <p style="color:#a0a0b0;max-width:480px;margin:0 auto;font-size:15px;">From a small kitchen to India's favourite food app — yeh hai humari journey</p>
-  </div>
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-content">
-        <div class="tl-year">🌱 2020 – The Beginning</div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">Ek Sapna, Ek Kitchen</h3>
-        <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Bangalore ke ek chote se kitchen mein 3 founders ne Tomato shuru kiya — sirf 5 restaurants aur ek simple website ke saath.</p>
+  <!-- OUR JOURNEY (TIMELINE) -->
+  <section style="padding:20px 5% 80px;background:linear-gradient(180deg,transparent,rgba(15,52,96,.15),transparent);">
+    <div style="text-align:center;margin-bottom:50px;">
+      <div class="section-badge"><i data-lucide="clock" style="width:13px;height:13px;"></i> Our Journey</div>
+      <h2 class="section-title">Tomato Ki <span>Kahani</span></h2>
+      <p style="color:#a0a0b0;max-width:480px;margin:0 auto;font-size:15px;">From a small kitchen to India's favourite
+        food app — yeh hai humari journey</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">🌱 2020 – The Beginning</div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">Ek Sapna, Ek Kitchen</h3>
+          <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Bangalore ke ek chote se kitchen mein 3 founders ne
+            Tomato shuru kiya — sirf 5 restaurants aur ek simple website ke saath.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">🚀 2021 – First 1000 Orders</div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">Word of Mouth Magic</h3>
+          <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Sirf 3 mahine mein 1000 orders! Customers ka pyaar
+            dekh ke hum Delhi aur Mumbai bhi expand kar gaye.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">📱 2022 – App Launch</div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">Mobile Pe Aa Gaye</h3>
+          <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Tomato app launch hua — pehle din hi 5000 downloads!
+            App Store mein 4.9 rating mili aur hum phool ke phulaaye nahi samaaye.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">🏆 2023 – Award Winner</div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">"Best Food App" – India Tech Awards</h3>
+          <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">200+ restaurant partners, 15 cities, aur "Best
+            Emerging Food Tech" award. Ek chhota sa nahi, bada sapna poora hua!</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">💫 2024–Present – Growing Strong</div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">50K+ Happy Customers</h3>
+          <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Aaj hum 50,000+ customers ko serve karte hain. Aur ye
+            sirf shuruat hai — 2025 mein poore India mein phailenge! 🚀</p>
+        </div>
       </div>
     </div>
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-content">
-        <div class="tl-year">🚀 2021 – First 1000 Orders</div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">Word of Mouth Magic</h3>
-        <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Sirf 3 mahine mein 1000 orders! Customers ka pyaar dekh ke hum Delhi aur Mumbai bhi expand kar gaye.</p>
-      </div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-content">
-        <div class="tl-year">📱 2022 – App Launch</div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">Mobile Pe Aa Gaye</h3>
-        <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Tomato app launch hua — pehle din hi 5000 downloads! App Store mein 4.9 rating mili aur hum phool ke phulaaye nahi samaaye.</p>
-      </div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-content">
-        <div class="tl-year">🏆 2023 – Award Winner</div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">"Best Food App" – India Tech Awards</h3>
-        <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">200+ restaurant partners, 15 cities, aur "Best Emerging Food Tech" award. Ek chhota sa nahi, bada sapna poora hua!</p>
-      </div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-content">
-        <div class="tl-year">💫 2024–Present – Growing Strong</div>
-        <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">50K+ Happy Customers</h3>
-        <p style="color:#a0a0b0;font-size:13px;line-height:1.7;">Aaj hum 50,000+ customers ko serve karte hain. Aur ye sirf shuruat hai — 2025 mein poore India mein phailenge! 🚀</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- TEAM -->
-<section style="padding:20px 5% 80px;">
-  <div style="text-align:center;margin-bottom:50px;">
-    <div class="section-badge"><i data-lucide="users" style="width:13px;height:13px;"></i> Our Team</div>
-    <h2 class="section-title">Yeh Log Hain <span>Tomato</span></h2>
-    <p style="color:#a0a0b0;max-width:440px;margin:0 auto;font-size:15px;">Meet the passionate team behind your favourite food app</p>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;">
-    <div class="team-card">
-      <div class="team-avatar" style="background:linear-gradient(135deg,#ff4d00,#ffa500);">A</div>
-      <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">Tarun Kumar Bhaskar</h3>
-      <div style="color:#ff4d00;font-size:13px;font-weight:600;margin-bottom:10px;">Co-Founder & CEO</div>
-      <p style="color:#a0a0b0;font-size:13px;line-height:1.6;">"Food is love. Hum sirf delivery nahi karte, rishte deliver karte hain."</p>
-      <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;">
-        <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#1da1f2'" onmouseout="this.style.color='#a0a0b0'"><i data-lucide="twitter" style="width:16px;height:16px;"></i></a>
-        <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#0077b5'" onmouseout="this.style.color='#a0a0b0'"><i data-lucide="linkedin" style="width:16px;height:16px;"></i></a>
+  <!-- TEAM -->
+  <section style="padding:20px 5% 80px;">
+    <div style="text-align:center;margin-bottom:50px;">
+      <div class="section-badge"><i data-lucide="users" style="width:13px;height:13px;"></i> Our Team</div>
+      <h2 class="section-title">Yeh Log Hain <span>Tomato</span></h2>
+      <p style="color:#a0a0b0;max-width:440px;margin:0 auto;font-size:15px;">Meet the passionate team behind your
+        favourite food app</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;">
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#ff4d00,#ffa500);">T</div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">Tarun Kumar Bhaskar</h3>
+        <div style="color:#ff4d00;font-size:13px;font-weight:600;margin-bottom:10px;">Co-Founder & CEO</div>
+        <p style="color:#a0a0b0;font-size:13px;line-height:1.6;">"Food is love. Hum sirf delivery nahi karte, rishte
+          deliver karte hain."</p>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;">
+          <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#1da1f2'"
+            onmouseout="this.style.color='#a0a0b0'"><i data-lucide="twitter" style="width:16px;height:16px;"></i></a>
+          <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#0077b5'"
+            onmouseout="this.style.color='#a0a0b0'"><i data-lucide="linkedin" style="width:16px;height:16px;"></i></a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);">L</div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">Lavi Bhaskar</h3>
+        <div style="color:#ff4d00;font-size:13px;font-weight:600;margin-bottom:10px;">Co-Founder & CTO</div>
+        <p style="color:#a0a0b0;font-size:13px;line-height:1.6;">"Technology aur khana — dono mein ek art hai. Main dono
+          seekhti rehti hoon."</p>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;">
+          <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#1da1f2'"
+            onmouseout="this.style.color='#a0a0b0'"><i data-lucide="twitter" style="width:16px;height:16px;"></i></a>
+          <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#0077b5'"
+            onmouseout="this.style.color='#a0a0b0'"><i data-lucide="linkedin" style="width:16px;height:16px;"></i></a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);">P</div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">Prachi Bhaskar</h3>
+        <div style="color:#ff4d00;font-size:13px;font-weight:600;margin-bottom:10px;">Head of Operations</div>
+        <p style="color:#a0a0b0;font-size:13px;line-height:1.6;">"30 minutes ki delivery? My team makes the impossible,
+          possible every day."</p>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;">
+          <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#1da1f2'"
+            onmouseout="this.style.color='#a0a0b0'"><i data-lucide="twitter" style="width:16px;height:16px;"></i></a>
+          <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#0077b5'"
+            onmouseout="this.style.color='#a0a0b0'"><i data-lucide="linkedin" style="width:16px;height:16px;"></i></a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#10b981,#059669);">S</div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">Sneha Iyer</h3>
+        <div style="color:#ff4d00;font-size:13px;font-weight:600;margin-bottom:10px;">Head of Partnerships</div>
+        <p style="color:#a0a0b0;font-size:13px;line-height:1.6;">"200+ restaurant partners — har ek ke saath ek dil ka
+          rishta hai mera."</p>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;">
+          <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#1da1f2'"
+            onmouseout="this.style.color='#a0a0b0'"><i data-lucide="twitter" style="width:16px;height:16px;"></i></a>
+          <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#0077b5'"
+            onmouseout="this.style.color='#a0a0b0'"><i data-lucide="linkedin" style="width:16px;height:16px;"></i></a>
+        </div>
       </div>
     </div>
-    <div class="team-card">
-      <div class="team-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);">P</div>
-      <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">Lavi Bhaskar</h3>
-      <div style="color:#ff4d00;font-size:13px;font-weight:600;margin-bottom:10px;">Co-Founder & CTO</div>
-      <p style="color:#a0a0b0;font-size:13px;line-height:1.6;">"Technology aur khana — dono mein ek art hai. Main dono seekhti rehti hoon."</p>
-      <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;">
-        <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#1da1f2'" onmouseout="this.style.color='#a0a0b0'"><i data-lucide="twitter" style="width:16px;height:16px;"></i></a>
-        <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#0077b5'" onmouseout="this.style.color='#a0a0b0'"><i data-lucide="linkedin" style="width:16px;height:16px;"></i></a>
+  </section>
+
+  <!-- PARTNER CTA -->
+  <section style="padding:0 0 80px;">
+    <div class="cta-box">
+      <div style="font-size:64px;margin-bottom:16px;filter:drop-shadow(0 10px 20px rgba(255,77,0,.3));">🤝</div>
+      <div class="section-badge" style="margin:0 auto 16px;display:inline-flex;"><i data-lucide="store"
+          style="width:13px;height:13px;"></i> For Restaurants</div>
+      <h2 class="section-title" style="max-width:500px;margin:0 auto 16px;">Apna Restaurant <span>Tomato Pe List</span>
+        Karo!</h2>
+      <p style="color:#a0a0b0;font-size:15px;max-width:420px;margin:0 auto 30px;line-height:1.7;">200+ restaurant
+        partners ke saath join karo. Zyada customers, zyada orders, zyada kamai!</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html" class="btn-primary"><i data-lucide="send" style="width:17px;height:17px;"></i> Partner
+          With Us</a>
+        <a href="menu.html" class="btn-outline"><i data-lucide="utensils" style="width:17px;height:17px;"></i> Explore
+          Menu</a>
       </div>
     </div>
-    <div class="team-card">
-      <div class="team-avatar" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);">R</div>
-      <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">Prachi Bhaskar</h3>
-      <div style="color:#ff4d00;font-size:13px;font-weight:600;margin-bottom:10px;">Head of Operations</div>
-      <p style="color:#a0a0b0;font-size:13px;line-height:1.6;">"30 minutes ki delivery? My team makes the impossible, possible every day."</p>
-      <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;">
-        <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#1da1f2'" onmouseout="this.style.color='#a0a0b0'"><i data-lucide="twitter" style="width:16px;height:16px;"></i></a>
-        <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#0077b5'" onmouseout="this.style.color='#a0a0b0'"><i data-lucide="linkedin" style="width:16px;height:16px;"></i></a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🍅</div><span class="logo-text">Tomato</span>
+        </a>
+        <p>India's favourite food delivery app. Authentic flavours, fast delivery, happy customers!</p>
+        <div class="footer-social">
+          <a href="#" class="social-link"><i data-lucide="instagram" style="width:15px;height:15px;"></i></a>
+          <a href="#" class="social-link"><i data-lucide="twitter" style="width:15px;height:15px;"></i></a>
+          <a href="#" class="social-link"><i data-lucide="facebook" style="width:15px;height:15px;"></i></a>
+          <a href="#" class="social-link"><i data-lucide="youtube" style="width:15px;height:15px;"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="menu.html?cat=biryani">Biryani</a></li>
+          <li><a href="menu.html?cat=curry">Curry</a></li>
+          <li><a href="menu.html?cat=snacks">Snacks</a></li>
+          <li><a href="menu.html?cat=tandoori">Tandoori</a></li>
+          <li><a href="menu.html?cat=desserts">Desserts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Help Center</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
       </div>
     </div>
-    <div class="team-card">
-      <div class="team-avatar" style="background:linear-gradient(135deg,#10b981,#059669);">S</div>
-      <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">Sneha Iyer</h3>
-      <div style="color:#ff4d00;font-size:13px;font-weight:600;margin-bottom:10px;">Head of Partnerships</div>
-      <p style="color:#a0a0b0;font-size:13px;line-height:1.6;">"200+ restaurant partners — har ek ke saath ek dil ka rishta hai mera."</p>
-      <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;">
-        <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#1da1f2'" onmouseout="this.style.color='#a0a0b0'"><i data-lucide="twitter" style="width:16px;height:16px;"></i></a>
-        <a href="#" style="color:#a0a0b0;transition:color .2s;" onmouseover="this.style.color='#0077b5'" onmouseout="this.style.color='#a0a0b0'"><i data-lucide="linkedin" style="width:16px;height:16px;"></i></a>
-      </div>
+    <div class="footer-bottom">
+      <p>© 2026 Tomato. All rights reserved. Made with ❤️ in India 🇮🇳</p>
+      <p>🍅 Khao, Jiyo, Repeat!</p>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- PARTNER CTA -->
-<section style="padding:0 0 80px;">
-  <div class="cta-box">
-    <div style="font-size:64px;margin-bottom:16px;filter:drop-shadow(0 10px 20px rgba(255,77,0,.3));">🤝</div>
-    <div class="section-badge" style="margin:0 auto 16px;display:inline-flex;"><i data-lucide="store" style="width:13px;height:13px;"></i> For Restaurants</div>
-    <h2 class="section-title" style="max-width:500px;margin:0 auto 16px;">Apna Restaurant <span>Tomato Pe List</span> Karo!</h2>
-    <p style="color:#a0a0b0;font-size:15px;max-width:420px;margin:0 auto 30px;line-height:1.7;">200+ restaurant partners ke saath join karo. Zyada customers, zyada orders, zyada kamai!</p>
-    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
-      <a href="contact.html" class="btn-primary"><i data-lucide="send" style="width:17px;height:17px;"></i> Partner With Us</a>
-      <a href="menu.html" class="btn-outline"><i data-lucide="utensils" style="width:17px;height:17px;"></i> Explore Menu</a>
-    </div>
-  </div>
-</section>
+  <script src="js/cart.js"></script>
+  <script>
+    lucide.createIcons();
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <a href="index.html" class="logo"><div class="logo-icon">🍅</div><span class="logo-text">Tomato</span></a>
-      <p>India's favourite food delivery app. Authentic flavours, fast delivery, happy customers!</p>
-      <div class="footer-social">
-        <a href="#" class="social-link"><i data-lucide="instagram" style="width:15px;height:15px;"></i></a>
-        <a href="#" class="social-link"><i data-lucide="twitter" style="width:15px;height:15px;"></i></a>
-        <a href="#" class="social-link"><i data-lucide="facebook" style="width:15px;height:15px;"></i></a>
-        <a href="#" class="social-link"><i data-lucide="youtube" style="width:15px;height:15px;"></i></a>
-      </div>
-    </div>
-    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="about.html">About</a></li><li><a href="cart.html">My Cart</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div class="footer-col"><h4>Categories</h4><ul><li><a href="menu.html?cat=biryani">Biryani</a></li><li><a href="menu.html?cat=curry">Curry</a></li><li><a href="menu.html?cat=snacks">Snacks</a></li><li><a href="menu.html?cat=tandoori">Tandoori</a></li><li><a href="menu.html?cat=desserts">Desserts</a></li></ul></div>
-    <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Help Center</a></li><li><a href="#">Track Order</a></li><li><a href="#">Refund Policy</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
-  </div>
-  <div class="footer-bottom"><p>© 2026 Tomato. All rights reserved. Made with ❤️ in India 🇮🇳</p><p>🍅 Khao, Jiyo, Repeat!</p></div>
-</footer>
-
-<script src="js/cart.js"></script>
-<script>
-lucide.createIcons();
-
-// Animated counters
-function animateCounter(el, target, suffix='', duration=2000) {
-  let start = 0;
-  const step = target / (duration / 16);
-  const timer = setInterval(() => {
-    start += step;
-    if(start >= target) { start = target; clearInterval(timer); }
-    el.textContent = Math.floor(start).toLocaleString('en-IN') + suffix;
-  }, 16);
-}
-
-// Trigger when stats section enters view
-const statsStrip = document.querySelector('.stats-strip');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting) {
-      animateCounter(document.getElementById('ctr1'), 50000, '+');
-      animateCounter(document.getElementById('ctr2'), 200, '+');
-      animateCounter(document.getElementById('ctr3'), 200, '+');
-      animateCounter(document.getElementById('ctr4'), 15, '+');
-      animateCounter(document.getElementById('ctr5'), 500000, '+');
-      observer.disconnect();
+    // Animated counters
+    function animateCounter(el, target, suffix = '', duration = 2000) {
+      let start = 0;
+      const step = target / (duration / 16);
+      const timer = setInterval(() => {
+        start += step;
+        if (start >= target) { start = target; clearInterval(timer); }
+        el.textContent = Math.floor(start).toLocaleString('en-IN') + suffix;
+      }, 16);
     }
-  });
-}, { threshold: 0.3 });
-observer.observe(statsStrip);
-</script>
+
+    // Trigger when stats section enters view
+    const statsStrip = document.querySelector('.stats-strip');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(document.getElementById('ctr1'), 50000, '+');
+          animateCounter(document.getElementById('ctr2'), 200, '+');
+          animateCounter(document.getElementById('ctr3'), 200, '+');
+          animateCounter(document.getElementById('ctr4'), 15, '+');
+          animateCounter(document.getElementById('ctr5'), 500000, '+');
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    observer.observe(statsStrip);
+  </script>
 </body>
+
 </html>
